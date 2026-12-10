@@ -1,0 +1,23 @@
+bubble_sort:
+    i=0
+    t1=n-1
+begin_w1: t2=i<t1
+    ifFalse t2 goto end_w1
+    j=0
+    t3=t1-i
+begin_w2: t4=j<t3
+    ifFalse t4 goto end_w2
+    t5=j*4
+    t6=*(&a+t5)
+    t7=t5+4
+    t8=*(&a+t7)
+    t9=t6<=t8
+    if t9 goto end_cmp
+    tmp=t6
+    *(&a+t5)=t8
+    *(&a+t7)=tmp
+end_cmp: j=j+1
+    goto begin_w2
+end_w2: i=i+1
+    goto begin_w1
+end_w1: return

@@ -1,0 +1,15 @@
+Algoritmo InvertirCadena
+str_rev(str)
+    inicio <- 0
+    Si str[0]='-' entonces
+        inicio <- 1
+    FinSi
+    fin <- pos-1
+    Mientras inicio<fin Hacer
+        temp <- str[inicio]
+        str[inicio] <- str[fin]
+        str[fin] <- temp
+        inicio <- inicio+1
+        fin <- fin-1
+    FinMientras
+Fin

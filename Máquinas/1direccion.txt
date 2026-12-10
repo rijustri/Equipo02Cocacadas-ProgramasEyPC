@@ -1,0 +1,63 @@
+MÁQUINA DE 1 DIRECCIÓN
+
+Load R1
+Add R1
+Store [100]
+jl
+jle
+jg
+jge
+
+a = b*2 + c/3 - 5       a:100 b:101 c:102 (103 temporal)
+Load b
+Mul 2
+Store [103]
+Load c
+Div 3
+Add [103]
+sub 5
+Store a
+
+Ejemplo 2: cmp es para comparar con restas
+if(a>b && a!=5)
+    x=x+1;
+else
+    x=x*2;
+
+load a
+sub b
+jl else
+jz else
+load a
+Sub 5
+jz else
+load x
+inc
+store x
+jmp fin
+else: load x
+      mul 2
+      store x
+fin: halt
+
+load 1
+store x
+inicio: load x
+sub 100
+jz fin
+load 1
+store a
+load 1
+store b
+load a
+add b
+store c
+load b
+store a
+load c
+store b
+load x
+add 1
+store x
+jmp inicio
+fin: halt

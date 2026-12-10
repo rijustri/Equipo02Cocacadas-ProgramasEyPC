@@ -1,0 +1,31 @@
+Máquina de '3' direcciones (omitimos la inst. de la operación siguiente)
+Operación Destino, Operando1, Operando2
+z=x+y    x:100  y:101  z:102
+
+200: Load R1,[100],_
+201: Load R2,[101],_
+202: Add R3,R1,R2
+203: Store [102],R3,_
+
+Ejercicio:
+if (x>100 || (y!=30 && z>6)){      x:100  y:101  z:102
+    x+=1;
+}else{
+    x-=1;
+}
+
+200: Load R1,[100],_
+201: cmp _,R1,100
+202: JG 209
+203: load R2,[101],_
+204: load R3,[102],_
+205: cmp _,R2,30
+206: jz 211
+207: cmp _,R3,6
+208: JL 211
+209: add R1,R1,1
+210: store [100],R1,_
+211: JMP 214
+212: sub R1,R1,1
+213: store [100],R1,_
+214: HALT

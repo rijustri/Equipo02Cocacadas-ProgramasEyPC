@@ -1,0 +1,13 @@
+Algoritmo
+Definir cadena como cadena
+Definir num, i, digito como entero
+Escribir: "Ingresa una cadena de digitos"
+Leer cadena
+num <- 0
+i <- 0
+Para i hasta (longitud(cadena)-1) Hacer:
+    digito <- cadena[i]-48
+    num <- num*10+digito
+Fin Para
+Escribir "El número de la cadena es: "
+Escribir num

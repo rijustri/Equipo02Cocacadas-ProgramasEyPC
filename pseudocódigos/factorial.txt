@@ -1,0 +1,10 @@
+función int_factorial(int n):
+    Si n=0 ó n=1:
+        retorna 1
+    Fin Si
+    while(n>1)
+        fac=fac*n
+        n=n-1
+    Fin while
+    retorna fac
+Fin función

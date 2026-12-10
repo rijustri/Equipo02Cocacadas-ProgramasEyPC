@@ -1,0 +1,80 @@
+MÁQUINA DE 2 DIRECCIONES
+ADD R1,R2
+DIV R1,R2
+a:100  b:101  c:102
+
+a = 2*b + c/3 - 5
+  1) Load R1,b
+     Load R2,2
+     mul R2,R1
+  2) load R3,c
+     load R4,3
+     div R3,R4
+  3) add R2,R3
+     load R1,5
+     sub R2,R1
+     store a,R2
+
+if(a>b && a!=5)       a:100 b:101 x:102
+    x=x+1;
+else
+    x=x*2;
+
+load R1,[100]
+load R2,[101]
+cmp R1,R2
+jl else
+load R2,5
+cmp R1,R2
+jz else
+load R1,[102]
+inc R1
+store [102],R1
+jmp fin
+else: load R1,[102]
+      load R2,2
+      mul R1,R2
+      store [102],R1
+fin: halt
+
+x=1  a=1  b=1
+while(x<100){
+    c=a+b
+    a=b
+    b=c
+    x++;
+}
+x:100(R1)  a:101(R2)  b:102(R3)  c:103(R4)
+
+200: load R1,[100]
+201: load R2,[101]
+202: load R3,[102]
+203: cmp R1,100
+204: jg 212
+205: load R4,[103]
+206: add R2,R3
+207: store [104],R2
+208: store [101],R3
+209: mov R3,R4
+210: add R1,1
+211: jmp 203
+212: Halt
+
+Resolución:
+load R1,1
+store x,R1
+store a,R1
+store b,R1
+load R1,x
+load R2,a
+load R3,b
+cmp R1,100
+jg 111
+add R2,R3
+store a,R3
+store b,R2
+add R1,1
+store x,R1
+store c,R2
+jmp 100
+halt

@@ -1,0 +1,19 @@
+Algoritmo BubbleSort(A)
+ N = longitud(A)
+ Para i desde 0 hasta N - 1 hacer:
+ intercambio = Falso
+ Para j desde 0 hasta N - i - 2 hacer:
+ Si A[j] > A[j + 1] Entonces
+ temp = A[j]
+ A[j] = A[j + 1]
+ A[j + 1] = temp
+
+ intercambio = Verdadero
+ FinSi
+ FinPara
+ Si intercambio == Falso Entonces
+ Romper
+ FinSi
+ FinPara
+ Devolver A
+FinAlgoritmo
